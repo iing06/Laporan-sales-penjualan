@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b72">
+  <title>Laporan Sales Penjualan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">LS</div><div><h1>Laporan Sales Penjualan</h1><p>Dashboard monitoring penjualan</p></div></div>
+    <button class="button button-light" id="exportBtn">↓ Export CSV</button>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid">
+      <article class="summary-card"><span>Total Penjualan</span><strong id="totalSales">Rp0</strong><small>Akumulasi seluruh transaksi</small></article>
+      <article class="summary-card"><span>Jumlah Transaksi</span><strong id="totalTransactions">0</strong><small>Transaksi tercatat</small></article>
+      <article class="summary-card"><span>Total Produk Terjual</span><strong id="totalItems">0</strong><small>Jumlah unit terjual</small></article>
+      <article class="summary-card"><span>Rata-rata Transaksi</span><strong id="averageSales">Rp0</strong><small>Nilai rata-rata penjualan</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Tambah Laporan Penjualan</h2><p>Masukkan detail transaksi sales.</p></div></div>
+      <form id="salesForm" class="form-grid">
+        <label>Tanggal<input type="date" id="date" required></label>
+        <label>Nama Sales<input type="text" id="salesperson" placeholder="Contoh: Andi" required></label>
+        <label>Nama Pelanggan<input type="text" id="customer" placeholder="Nama pelanggan" required></label>
+        <label>Nama Produk<input type="text" id="product" placeholder="Nama produk" required></label>
+        <label>Jumlah (pcs)<input type="number" id="quantity" min="1" step="1" placeholder="0" required></label>
+        <label>Harga Satuan (Rp)<input type="number" id="price" min="0" step="1" placeholder="0" required></label>
+        <div class="form-total"><span>Total transaksi</span><strong id="previewTotal">Rp0</strong></div>
+        <button class="button button-primary submit-button" type="submit">＋ Simpan Laporan</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="table-heading"><div><h2>Data Penjualan</h2><p>Daftar transaksi yang sudah dicatat.</p></div>
+        <div class="filters"><input type="search" id="searchInput" placeholder="Cari sales, pelanggan, produk..."><input type="month" id="monthFilter" aria-label="Filter bulan"></div>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Tanggal</th><th>Sales</th><th>Pelanggan</th><th>Produk</th><th>Qty</th><th>Harga</th><th>Total</th><th>Aksi</th></tr></thead>
+          <tbody id="salesTable"><tr><td colspan="8" class="empty">Belum ada data penjualan. Tambahkan laporan pertama kamu.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer"><span id="recordCount">0 data</span><button class="button button-danger-outline" id="clearBtn">Hapus Semua Data</button></div>
+    </section>
+    <p class="note">Data tersimpan di browser/perangkat ini. Untuk melihat data yang sama, gunakan browser dan perangkat yang sama.</p>
+  </main>
+  <footer>© <span id="year"></span> Laporan Sales Penjualan</footer>
+  <script src="script.js"></script>
+</body>
+</html>
